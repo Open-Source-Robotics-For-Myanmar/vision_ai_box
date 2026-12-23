@@ -7,6 +7,7 @@
 #include "PluginManager.hpp"
 #include "RateMeter.hpp"
 #include "StreamClock.hpp"
+#include "SeekView.hpp"
 #include "httplib.h"
 
 #include <algorithm>
@@ -641,6 +642,8 @@ bool WebServer::write_sse(httplib::DataSink& sink, const std::string& token)
 {
     std::uint64_t log_cursor = 0;
     std::uint64_t last_detection_sequence = 0;
+    std::string last_detection_plugin;
+    bool had_detections = false;
     std::string last_status;
     std::string last_plugins;
     std::string last_recording;
@@ -694,11 +697,13 @@ bool WebServer::write_sse(httplib::DataSink& sink, const std::string& token)
             }
 
             PluginResult result;
-            if (plugin_manager_->latest_result(result) && result.sequence != last_detection_sequence) {
+            const bool has_result = camera_.is_running() && plugin_manager_->latest_result(result);
+            if ((has_result && (result.sequence != last_detection_sequence || result.plugin != last_detection_plugin)) ||
+                (!has_result && had_detections)) {
                 last_detection_sequence = result.sequence;
-                if (!send_sse(sink, "detections", result)) {
-                    return false;
-                }
+                last_detection_plugin = result.plugin;
+                had_detections = has_result;
+                if (!send_sse(sink, "detections", result)) return false;
                 last_activity = std::chrono::steady_clock::now();
             }
         }
@@ -805,6 +810,35 @@ void WebServer::register_routes()
             sink.done();
             return keep;
         });
+    });
+
+    server.Get("/api/seek", [this](const httplib::Request& request, httplib::Response& response) {
+        if (!plugin_manager_ready(plugin_manager_, response)) return;
+        response.set_header("Cache-Control", "no-store");
+        PluginResult result;
+        std::shared_ptr<cv::Mat> source;
+        if (!camera_.is_running() || !plugin_manager_->latest_seek_frame(result, source)) {
+            send_json(response, 200, {{"sequence", 0}, {"plugin", ""}, {"crops", json::array()}});
+            return;
+        }
+        const auto key = result.plugin + ":" + std::to_string(result.sequence);
+        if (request.get_param_value("after") == key) {
+            response.status = 204;
+            return;
+        }
+        try {
+            json crops = json::array();
+            for (const auto& crop : make_seek_crops(result, *source)) {
+                const std::string bytes(crop.jpeg.begin(), crop.jpeg.end());
+                crops.push_back({{"detection", crop.detection},
+                    {"image", "data:image/jpeg;base64," + httplib::detail::base64_encode(bytes)}});
+            }
+            send_json(response, 200, {{"sequence", result.sequence}, {"plugin", result.plugin},
+                {"queue_ms", result.queue_ms}, {"inference_ms", result.inference_ms},
+                {"latency_ms", result.latency_ms}, {"crops", crops}});
+        } catch (const std::exception& error) {
+            send_json(response, 500, {{"error", error.what()}});
+        }
     });
 
     server.Get("/api/pipeline", [this](const httplib::Request&, httplib::Response& response) {

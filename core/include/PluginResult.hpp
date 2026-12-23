@@ -32,6 +32,9 @@ struct PluginResult
     std::uint64_t sequence{0};
     std::string plugin;
     std::vector<Detection> detections;
+    double queue_ms{0};
+    double inference_ms{0};
+    double latency_ms{0};
 };
 
 inline void to_json(nlohmann::json& json, const Detection& detection)
@@ -52,6 +55,9 @@ inline void to_json(nlohmann::json& json, const PluginResult& result)
     json = nlohmann::json{
         {"sequence", result.sequence},
         {"plugin", result.plugin},
-        {"detections", result.detections}
+        {"detections", result.detections},
+        {"queue_ms", result.queue_ms},
+        {"inference_ms", result.inference_ms},
+        {"latency_ms", result.latency_ms}
     };
 }

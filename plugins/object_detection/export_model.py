@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download YOLO26 Large and export the C++ plugin's static FP32 ONNX contract."""
+"""Download YOLO26 CPU detection model and export the C++ plugin's static FP32 ONNX contract."""
 import argparse
 import json
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--weights', default='yolo26l.pt')
+    parser.add_argument('--weights', default='yolo26n.pt')
     parser.add_argument('--output', type=Path, default=Path(__file__).parent / 'models')
     parser.add_argument('--imgsz', type=int, default=640)
     args = parser.parse_args()
@@ -17,7 +17,7 @@ def main():
     weights = Path(args.weights).expanduser()
     if weights.is_file():
         weights = weights.resolve()
-    elif args.weights != 'yolo26l.pt':
+    elif args.weights not in {'yolo26n.pt', 'yolo26s.pt', 'yolo26m.pt', 'yolo26l.pt', 'yolo26x.pt'}:
         parser.error('Custom --weights must be an existing local checkpoint')
     from ultralytics import YOLO
     import onnx

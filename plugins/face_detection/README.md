@@ -39,3 +39,5 @@ cmake --build build-usb -j2
 The smoke binary loads the model, runs one frame, validates normalized boxes,
 checks that a disabled plugin emits nothing, and prints JSON. No face found
 is not an error. `VISION_FACE_MODEL` overrides the default model path.
+
+Both CPU detectors now build by default. See [CPU setup and seek view](../../docs/CPU_DETECTION.md) for dashboard model paths, CPU threads and crop/zoom controls.

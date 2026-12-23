@@ -56,16 +56,12 @@ inline FrameContext preprocess_frame(const FrameContext& raw, const PipelineSett
     FrameContext result = raw;
     if (!raw.color || raw.color->empty()) return result;
 
-    // Give models owned buffers even in bypass mode: a model must not alter
-    // the shared raw recording/preview frame through cv::Mat's shallow const.
-    result.color = std::make_shared<cv::Mat>(raw.color->clone());
-    if (raw.depth) result.depth = std::make_shared<cv::Mat>(raw.depth->clone());
-    if (!settings.enabled) return result;
-
     const int max_edge = settings.quality == "low" ? 640 :
                          settings.quality == "medium" ? 1280 : 0;
     const int longest = std::max(raw.color->cols, raw.color->rows);
-    if (max_edge > 0 && longest > max_edge) {
+    if (settings.enabled && max_edge > 0 && longest > max_edge) {
+        result.color = std::make_shared<cv::Mat>();
+        if (raw.depth) result.depth = std::make_shared<cv::Mat>();
         const double scale = static_cast<double>(max_edge) / longest;
         const cv::Size size(std::max(1, static_cast<int>(std::lround(raw.color->cols * scale))),
                             std::max(1, static_cast<int>(std::lround(raw.color->rows * scale))));
@@ -75,7 +71,12 @@ inline FrameContext preprocess_frame(const FrameContext& raw, const PipelineSett
             cv::resize(*raw.depth, *result.depth, size, 0, 0, cv::INTER_NEAREST);
         }
     }
-    if (settings.mode == "filter") {
+    else {
+        // Bypass still isolates plugins, but resizing avoids a full-size clone.
+        result.color = std::make_shared<cv::Mat>(raw.color->clone());
+        if (raw.depth) result.depth = std::make_shared<cv::Mat>(raw.depth->clone());
+    }
+    if (settings.enabled && settings.mode == "filter") {
         cv::GaussianBlur(*result.color, *result.color, cv::Size(3, 3), 0);
     }
     return result;

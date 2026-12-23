@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/recording_clock_tests.dir/__/tests/recording_clock_test.cpp.o -o ../bin/recording_clock_tests 

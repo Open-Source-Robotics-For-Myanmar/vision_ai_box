@@ -83,10 +83,15 @@ public:
             throw std::invalid_argument("confidence_threshold must be in [0,1]");
         if (!std::isfinite(nms) || nms < 0.0f || nms > 1.0f)
             throw std::invalid_argument("nms_threshold must be in [0,1]");
+        if (config.contains("cpu_threads") && !config.at("cpu_threads").is_number_integer())
+            throw std::invalid_argument("cpu_threads must be an integer");
+        const int threads = config.value("cpu_threads", cpu_threads_);
+        if (threads < 1 || threads > 32) throw std::invalid_argument("cpu_threads must be from 1 to 32");
         const auto model = config.value("model_path", model_path_);
         const bool enabled = config.value("enabled", enabled_);
         const bool show = config.value("show_labels", show_labels_);
-        const bool reload = config.value("reload", false) || !session_ || model != model_path_;
+        const bool reload = config.value("reload", false) || threads != cpu_threads_ || !session_ || model != model_path_;
+        cpu_threads_ = threads;
         threshold_ = threshold;
         nms_threshold_ = nms;
         enabled_ = enabled;
@@ -101,7 +106,7 @@ public:
         return {{"model_path", model_path_}, {"confidence_threshold", threshold_},
                 {"nms_threshold", nms_threshold_}, {"show_labels", show_labels_},
                 {"enabled", enabled_}, {"ready", session_ != nullptr},
-                {"last_error", error_}, {"provider", "CPU"},
+                {"last_error", error_}, {"provider", "CPU"}, {"cpu_threads", cpu_threads_},
                 {"input_width", kInputSize}, {"input_height", kInputSize}};
     }
 
@@ -180,7 +185,7 @@ public:
                 const float y2 = std::clamp(candidate.y2 / scale / source.rows, 0.0f, 1.0f);
                 if (x2 <= x1 || y2 <= y1) continue;
                 result.detections.push_back({x1, y1, x2 - x1, y2 - y1,
-                                             candidate.score, 0, show_labels_ ? "face" : ""});
+                                             candidate.score, 0, "face"});
             }
         } catch (const std::exception& error) {
             fail(error.what());
@@ -206,7 +211,10 @@ private:
                 throw std::runtime_error("Model not found: " + model_path_);
             Ort::SessionOptions options;
             options.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
-            options.SetIntraOpNumThreads(2);
+            options.SetIntraOpNumThreads(cpu_threads_);
+            options.SetInterOpNumThreads(1);
+            options.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
+            options.AddConfigEntry("session.intra_op.allow_spinning", "0");
             auto session = std::make_unique<Ort::Session>(env_, model_path_.c_str(), options);
             if (session->GetInputCount() != 1 || session->GetOutputCount() != 3)
                 throw std::runtime_error("Expected one input and loc/conf/landms outputs");
@@ -260,6 +268,7 @@ private:
     std::vector<const char*> output_names_;
     std::vector<float> input_;
     std::size_t loc_index_{0}, conf_index_{1};
+    int cpu_threads_{2};
     float threshold_{0.5f}, nms_threshold_{0.4f};
     bool enabled_{true}, show_labels_{true};
 };

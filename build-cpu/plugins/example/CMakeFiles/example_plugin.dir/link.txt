@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,-soname,example_plugin.so -o ../../bin/plugins/example_plugin.so CMakeFiles/example_plugin.dir/examplePlugin.cpp.o  /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.5.4d 

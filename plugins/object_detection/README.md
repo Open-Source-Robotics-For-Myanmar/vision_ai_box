@@ -1,6 +1,6 @@
-# YOLO26 Large object detection
+# YOLO26 Nano object detection
 
-`Yolo26Plugin.cpp` သည် YOLO26 Large ONNX model ကို ONNX Runtime **CPU** ဖြင့် run ပြီး dashboard overlay အတွက် normalized bounding boxes ထုတ်ပေးသည်။ Pipeline preprocessing ရှိလျှင် ထို stage မှထွက်လာသော frame ကို လက်ခံသည်။ `.pt` ကို C++ မှ တိုက်ရိုက်မဖတ်ပါ။
+`Yolo26Plugin.cpp` သည် YOLO26 Nano ONNX model ကို ONNX Runtime **CPU** ဖြင့် run ပြီး dashboard overlay အတွက် normalized bounding boxes ထုတ်ပေးသည်။ Pipeline preprocessing ရှိလျှင် ထို stage မှထွက်လာသော frame ကို လက်ခံသည်။ `.pt` ကို C++ မှ တိုက်ရိုက်မဖတ်ပါ။
 
 ## Model download/export
 
@@ -13,7 +13,7 @@ python -m pip install --upgrade ultralytics onnx onnxruntime
 python plugins/object_detection/export_model.py
 ```
 
-Default output: `plugins/object_detection/models/yolo26l.onnx` နှင့် `yolo26l.names.json`။ Model weights ကို Git မှ exclude လုပ်ထားသည်။ ကိုယ်ပိုင် YOLO26 detection checkpoint အတွက် `--weights /absolute/path/best.pt` သုံးနိုင်ပြီး script ထုတ်ပေးသော model/labels paths ကို အောက်ပါ environment variables တွင် ထည့်ပါ။ ONNX external data ရှိလျှင် model နဲ့အတူ ထားပါ။
+Default output: `plugins/object_detection/models/yolo26n.onnx` နှင့် `yolo26n.names.json`။ Model weights ကို Git မှ exclude လုပ်ထားသည်။ ကိုယ်ပိုင် YOLO26 detection checkpoint အတွက် `--weights /absolute/path/best.pt` သုံးနိုင်ပြီး script ထုတ်ပေးသော model/labels paths ကို အောက်ပါ environment variables တွင် ထည့်ပါ။ ONNX external data ရှိလျှင် model နဲ့အတူ ထားပါ။
 
 လက်ခံသော contract: static FP32 `[1,3,H,W]` input နှင့် end-to-end FP32 `[1,N,6]` output (`xyxy, confidence, class_id`)။ Letterbox padding 114၊ BGR→RGB၊ `/255` preprocessing နှင့် coordinate conversion ပါသည်။ NMS ထပ်မလုပ်ပါ။ Dynamic၊ FP16၊ raw one-to-many၊ segmentation/pose exports မထောက်ပံ့ပါ။
 
@@ -27,14 +27,14 @@ cmake -S . -B build-usb -DCMAKE_BUILD_TYPE=Release -DCAMERA=USB \
 cmake --build build-usb -j2
 ```
 
-`build-usb/bin/plugins/object_detection.so` ထွက်လာမည်။ Existing build များ SDK မလိုစေရန် option default `OFF` ဖြစ်သည်။ SDK libraries ကို runtime တွင် ဆက်ရရှိရန်ထားပါ။ RealSense အတွက် မူလ camera build options ကို သုံးနိုင်သည်။
+`build-usb/bin/plugins/object_detection.so` ထွက်လာမည်။ Detector နှစ်ခု default `ON` ဖြစ်သောကြောင့် SDK လိုသည်။ SDK မရှိသော core-only build အတွက် detector options နှစ်ခုလုံး `OFF` ထားပါ။ SDK libraries ကို runtime တွင် ဆက်ရရှိရန်ထားပါ။ RealSense အတွက် မူလ camera build options ကို သုံးနိုင်သည်။
 
 ## Camera မလိုဘဲ စမ်းရန်
 
 ```sh
 ./build-usb/bin/yolo26_smoke \
-  plugins/object_detection/models/yolo26l.onnx \
-  plugins/object_detection/models/yolo26l.names.json /absolute/path/test-image.jpg
+  plugins/object_detection/models/yolo26n.onnx \
+  plugins/object_detection/models/yolo26n.names.json /absolute/path/test-image.jpg
 ```
 
 Load/inference၊ box bounds နှင့် disabled behavior စစ်ပြီး JSON ထုတ်သည်။ Object မတွေ့ခြင်းသည် error မဟုတ်ပါ။ Accuracy ကို သီးခြားစစ်ရန်လိုသည်။
@@ -42,8 +42,8 @@ Load/inference၊ box bounds နှင့် disabled behavior စစ်ပြ�
 ## Application မှ run ရန်
 
 ```sh
-export VISION_YOLO26_MODEL="$PWD/plugins/object_detection/models/yolo26l.onnx"
-export VISION_YOLO26_LABELS="$PWD/plugins/object_detection/models/yolo26l.names.json"
+export VISION_YOLO26_MODEL="$PWD/plugins/object_detection/models/yolo26n.onnx"
+export VISION_YOLO26_LABELS="$PWD/plugins/object_detection/models/yolo26n.names.json"
 ./build-usb/bin/vision_ai_box
 ```
 
@@ -53,8 +53,8 @@ Dashboard → Plugins → `object_detection` ရွေးပါ။ Confidence th
 {
   "name": "object_detection",
   "settings": {
-    "model_path": "/absolute/path/yolo26l.onnx",
-    "labels_path": "/absolute/path/yolo26l.names.json",
+    "model_path": "/absolute/path/yolo26n.onnx",
+    "labels_path": "/absolute/path/yolo26n.names.json",
     "confidence_threshold": 0.25,
     "reload": true
   }

@@ -34,11 +34,16 @@ public:
         const float threshold = config.value("confidence_threshold", threshold_);
         if (!std::isfinite(threshold) || threshold < 0 || threshold > 1)
             throw std::invalid_argument("confidence_threshold must be in [0,1]");
+        if (config.contains("cpu_threads") && !config.at("cpu_threads").is_number_integer())
+            throw std::invalid_argument("cpu_threads must be an integer");
+        const int threads = config.value("cpu_threads", cpu_threads_);
+        if (threads < 1 || threads > 32) throw std::invalid_argument("cpu_threads must be from 1 to 32");
         const auto model = config.value("model_path", model_path_);
         const auto labels = config.value("labels_path", labels_path_);
         const bool enabled = config.value("enabled", enabled_);
         const bool show = config.value("show_labels", show_labels_);
-        const bool reload = config.value("reload", false) || !session_ || model != model_path_ || labels != labels_path_;
+        const bool reload = config.value("reload", false) || threads != cpu_threads_ || !session_ || model != model_path_ || labels != labels_path_;
+        cpu_threads_ = threads;
         threshold_ = threshold;
         enabled_ = enabled;
         show_labels_ = show;
@@ -52,7 +57,7 @@ public:
         return {{"model_path", model_path_}, {"labels_path", labels_path_},
                 {"confidence_threshold", threshold_}, {"show_labels", show_labels_},
                 {"enabled", enabled_}, {"ready", session_ != nullptr},
-                {"last_error", error_}, {"provider", "CPU"},
+                {"last_error", error_}, {"provider", "CPU"}, {"cpu_threads", cpu_threads_},
                 {"input_width", width_}, {"input_height", height_}};
     }
     void set_enabled(bool enabled) override { std::lock_guard lock(mutex_); enabled_ = enabled; }
@@ -62,6 +67,8 @@ public:
     {
         std::lock_guard lock(mutex_);
         PluginResult result;
+        result.sequence = frame.sequence;
+        result.plugin = get_name();
         if (!enabled_ || !session_ || !frame.color || frame.color->empty()) return result;
         try {
             const auto& source = *frame.color;
@@ -105,7 +112,7 @@ public:
                 const float y2 = std::clamp((box[3] - top) / gain / source.rows, 0.0f, 1.0f);
                 if (x2 <= x1 || y2 <= y1) continue;
                 const int id = static_cast<int>(box[5]);
-                result.detections.push_back({x1, y1, x2-x1, y2-y1, box[4], id, show_labels_ ? labels_[id] : ""});
+                result.detections.push_back({x1, y1, x2-x1, y2-y1, box[4], id, labels_[id]});
             }
             // YOLO26 end-to-end outputs need no additional NMS.
         } catch (const std::exception& error) {
@@ -134,7 +141,10 @@ private:
             if (labels_.empty()) throw std::runtime_error("Labels must be a non-empty JSON string array");
             Ort::SessionOptions options;
             options.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
-            options.SetIntraOpNumThreads(2);
+            options.SetIntraOpNumThreads(cpu_threads_);
+            options.SetInterOpNumThreads(1);
+            options.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
+            options.AddConfigEntry("session.intra_op.allow_spinning", "0");
             auto session = std::make_unique<Ort::Session>(env_, model_path_.c_str(), options);
             if (session->GetInputCount() != 1 || session->GetOutputCount() != 1)
                 throw std::runtime_error("Expected one detection input/output");
@@ -164,12 +174,13 @@ private:
     mutable std::mutex mutex_;
     Ort::Env env_{ORT_LOGGING_LEVEL_WARNING, "vision_ai_box_yolo26"};
     std::unique_ptr<Ort::Session> session_; // destroyed before env_
-    std::string model_path_ = environment("VISION_YOLO26_MODEL", "plugins/object_detection/models/yolo26l.onnx");
-    std::string labels_path_ = environment("VISION_YOLO26_LABELS", "plugins/object_detection/models/yolo26l.names.json");
+    std::string model_path_ = environment("VISION_YOLO26_MODEL", "plugins/object_detection/models/yolo26n.onnx");
+    std::string labels_path_ = environment("VISION_YOLO26_LABELS", "plugins/object_detection/models/yolo26n.names.json");
     std::string input_name_, output_name_, error_;
     std::vector<std::string> labels_;
     std::vector<float> input_;
     int width_{0}, height_{0};
+    int cpu_threads_{2};
     float threshold_{0.25f};
     bool enabled_{true}, show_labels_{true};
 };

@@ -6,6 +6,11 @@ const cameraStatus = document.querySelector('#camera-status');
 const cameraFpsIndicator = document.querySelector('#camera-fps-indicator');
 const stream = document.querySelector('#stream');
 const detectionOverlay = document.querySelector('#detection-overlay');
+const seekEnabled = document.querySelector('#seek-enabled');
+const seekZoom = document.querySelector('#seek-zoom');
+const seekZoomValue = document.querySelector('#seek-zoom-value');
+const seekGrid = document.querySelector('#seek-grid');
+const seekStatus = document.querySelector('#seek-status');
 const liveDatetime = document.querySelector('#live-datetime');
 const noCameraOverlay = document.querySelector('#camera-no-feed');
 const logTerminal = document.querySelector('#log-terminal');
@@ -112,6 +117,8 @@ function closeClientSession() {
   stopH264Stream();
   stopOverlayLoop();
   stopRecordingTimer();
+  clearTimeout(seekTimer);
+  seekTimer = null;
   document.querySelectorAll('video').forEach(video => video.pause());
   viewVideo.hidden = true;
   if (viewQuery) viewQuery.hidden = true;
@@ -125,6 +132,7 @@ async function request(path, options = {}) {
     headers: { ...options.headers, 'X-Vision-Client': clientToken }
   });
   if (response.status === 409) closeClientSession();
+  if (response.status === 204) return null;
   const contentType = response.headers.get('content-type') || '';
   const payload = contentType.includes('application/json') ? await response.json() : await response.text();
   if (!response.ok) throw new Error(typeof payload === 'string' ? payload : JSON.stringify(payload));
@@ -188,6 +196,7 @@ function applySessionLogs(payload) {
 // costs the device no extra encoding, and leaves the boxes crisp even when the
 // adaptive ladder has degraded the video quality.
 let dashboardSource = null;
+let showDetectionLabels = true;
 let detections = [];
 let detectionsReceivedAt = 0;
 let overlayFrameId = null;
@@ -208,6 +217,78 @@ function applyDetections(payload) {
   detectionsReceivedAt = performance.now();
 }
 
+// One request at a time. Server crops come from the inference frame, so motion
+// between detection and preview cannot turn a face/person crop into background.
+let seekTimer = null;
+let seekAbort = null;
+let seekKey = '';
+let seekRevision = 0;
+
+function resetSeekView(message = 'Waiting for face or human detections.') {
+  seekRevision++;
+  if (seekAbort) seekAbort.abort();
+  seekKey = '';
+  if (seekGrid) seekGrid.textContent = '';
+  if (seekStatus) seekStatus.textContent = message;
+}
+
+function renderSeekView(payload) {
+  if (!seekGrid || !seekStatus) return;
+  seekGrid.textContent = '';
+  const crops = Array.isArray(payload.crops) ? payload.crops.slice(0, 6) : [];
+  seekStatus.textContent = crops.length
+    ? `${payload.plugin} · Frame ${payload.sequence} · Queue ${Number(payload.queue_ms || 0).toFixed(0)} ms · Inference + preparation ${Number(payload.inference_ms || 0).toFixed(0)} ms · Total ${Number(payload.latency_ms || 0).toFixed(0)} ms`
+    : 'No face or human detected.';
+  for (const crop of crops) {
+    if (typeof crop.image !== 'string' || !crop.image.startsWith('data:image/jpeg;base64,')) continue;
+    const figure = document.createElement('figure');
+    figure.className = 'seek-crop';
+    const viewport = document.createElement('div');
+    viewport.className = 'seek-image';
+    const image = document.createElement('img');
+    image.alt = `${crop.detection.label || 'Detection'} crop`;
+    image.src = crop.image;
+    viewport.appendChild(image);
+    const caption = document.createElement('figcaption');
+    caption.textContent = `${crop.detection.label || 'Detection'} · ${(Number(crop.detection.confidence || 0) * 100).toFixed(0)}%`;
+    figure.appendChild(viewport);
+    figure.appendChild(caption);
+    seekGrid.appendChild(figure);
+  }
+}
+
+async function pollSeekView() {
+  seekTimer = null;
+  if (sessionClosed) return;
+  if (seekEnabled?.checked && streamActive && !viewVideo.hidden && !document.hidden &&
+      ['face_detection', 'object_detection'].includes(selectedPluginName)) {
+    const revision = seekRevision;
+    const controller = new AbortController();
+    seekAbort = controller;
+    try {
+      const payload = await request('/api/seek?after=' + encodeURIComponent(seekKey), { signal: controller.signal });
+      if (payload && revision === seekRevision && !sessionClosed) {
+        seekKey = `${payload.plugin}:${payload.sequence}`;
+        renderSeekView(payload);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted && !sessionClosed) resetSeekView('Seek view unavailable. Retrying…');
+    } finally {
+      if (seekAbort === controller) seekAbort = null;
+    }
+  }
+  if (!sessionClosed) seekTimer = setTimeout(pollSeekView, 250);
+}
+
+if (seekEnabled) seekEnabled.addEventListener('change', () => {
+  resetSeekView(seekEnabled.checked ? undefined : 'Seek view paused.');
+});
+if (seekZoom) seekZoom.addEventListener('input', () => {
+  const zoom = Math.min(4, Math.max(1, Number(seekZoom.value) || 1));
+  if (seekGrid) seekGrid.style.setProperty('--seek-zoom', zoom);
+  if (seekZoomValue) seekZoomValue.textContent = `${zoom}×`;
+});
+
 function startOverlayLoop() {
   if (overlayFrameId === null) {
     overlayFrameId = requestAnimationFrame(renderOverlay);
@@ -216,6 +297,7 @@ function startOverlayLoop() {
 
 function stopOverlayLoop() {
   detections = [];
+  resetSeekView();
   if (overlayFrameId !== null) {
     cancelAnimationFrame(overlayFrameId);
     overlayFrameId = null;
@@ -410,6 +492,7 @@ function renderOverlay() {
     context.strokeStyle = '#00ff00';
     context.strokeRect(x, y, width, height);
 
+    if (!showDetectionLabels) continue;
     const confidence = Number(detection.confidence || 0);
     const label = `${detection.label || 'object'} ${(confidence * 100).toFixed(0)}%`;
     const labelTop = Math.max(rect.top, y - 17);
@@ -600,6 +683,7 @@ function showView(viewName) {
     tab.classList.toggle('active', active);
   });
   if (isQuery) {
+    resetSeekView();
     fetchQueryMedia().catch(error => {
       console.error('Unable to load query data', error);
     });
@@ -699,6 +783,9 @@ function renderPluginList(plugins) {
     return;
   }
 
+  const enabledPlugin = normalizedPlugins.find(plugin => Boolean(plugin.enabled));
+  if (!enabledPlugin || enabledPlugin.name !== selectedPluginName) resetSeekView();
+  showDetectionLabels = enabledPlugin?.settings?.show_labels !== false;
   const activePluginName = normalizedPlugins.find(plugin => Boolean(plugin.enabled))?.name || selectedPluginName || '';
   if (activePluginName) {
     selectedPluginName = activePluginName;
@@ -719,7 +806,7 @@ function renderPluginList(plugins) {
     radio.checked = isSelected;
 
     const text = document.createElement('span');
-    text.textContent = plugin.name || 'Unknown plugin';
+    text.textContent = ({face_detection: 'RetinaFace · CPU', object_detection: 'YOLO · CPU'})[plugin.name] || plugin.name || 'Unknown plugin';
     text.className = 'plugin-card-name';
 
     const icon = document.createElement('span');
@@ -747,6 +834,8 @@ function renderPluginList(plugins) {
       }
       const outgoingName = selectedPluginName;
       try {
+        resetSeekView();
+        detections = [];
         selectedPluginName = plugin.name;
         if (outgoingName && outgoingName !== plugin.name) {
           markPluginState(outgoingName, 'unloading');
@@ -813,6 +902,31 @@ function renderPluginSettings(plugin) {
   pluginSettings.appendChild(title);
   pluginSettings.appendChild(subtitle);
 
+  const modelInputs = {};
+  if (plugin.name === 'face_detection' || plugin.name === 'object_detection') {
+    const health = document.createElement('p');
+    health.className = 'plugin-settings-subtitle';
+    health.textContent = settings.ready ? 'CPU model ready' : (settings.last_error || 'Model is not loaded');
+    pluginSettings.appendChild(health);
+    const fields = [['model_path', 'ONNX model path', 'text'], ['cpu_threads', 'CPU threads (1–32)', 'number']];
+    if (plugin.name === 'object_detection') fields.push(['labels_path', 'Labels JSON path', 'text']);
+    for (const [key, labelText, type] of fields) {
+      const row = document.createElement('div');
+      row.className = 'plugin-setting';
+      const label = document.createElement('label');
+      label.textContent = labelText;
+      const input = document.createElement('input');
+      input.type = type;
+      input.value = settings[key] ?? (type === 'number' ? 2 : '');
+      input.setAttribute('aria-label', labelText);
+      if (type === 'number') { input.min = '1'; input.max = '32'; input.step = '1'; }
+      row.appendChild(label);
+      row.appendChild(input);
+      pluginSettings.appendChild(row);
+      modelInputs[key] = input;
+    }
+  }
+
   const threshold = document.createElement('div');
   threshold.className = 'plugin-setting';
   const thresholdLabel = document.createElement('label');
@@ -857,7 +971,9 @@ function renderPluginSettings(plugin) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: plugin.name, settings: {
-          ...settings,
+          ...Object.fromEntries(Object.entries(modelInputs).map(([key, input]) =>
+            [key, input.type === 'number' ? Number(input.value) : input.value.trim()])),
+          reload: settings.ready === false,
           confidence_threshold: Number(range.value),
           show_labels: labelsToggle.checked
         }})
@@ -1158,6 +1274,7 @@ async function connectClient() {
     startDashboardEvents();
     await refreshStatus();
     await refreshPluginList();
+    if (seekTimer === null) pollSeekView();
   } catch (error) {
     if (!sessionClosed) {
       closeClientSession();

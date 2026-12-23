@@ -68,6 +68,7 @@ bool PluginManager::load_plugin_unlocked(const std::filesystem::path& plugin_pat
         if (!plugin_ptr) throw std::runtime_error("plugin factory returned null");
         plugin_ptr->init({});
         plugin_ptr->set_enabled(false);
+        loaded->settings = plugin_ptr->get_settings();
     } catch (const std::exception& error) {
         logger_.log(LogLevel::ERROR, "PLUGIN_MGR", std::string("Plugin initialization failed: ") + error.what());
         return false;
@@ -239,12 +240,14 @@ void PluginManager::process_frame_now(const FrameContext& frame)
     // alive if it is unloaded mid-frame, so dlclose waits for us to finish.
     std::shared_ptr<PluginInstance> active;
     std::string active_name;
+    std::uint64_t settings_revision = 0;
     {
         std::lock_guard lock(mutex_);
         auto it = plugins_.find(active_plugin_name_);
         if (it != plugins_.end() && it->second && it->second->state == PluginState::Active) {
             active = it->second;
             active_name = active_plugin_name_;
+            settings_revision = active->settings_revision;
         }
     }
 
@@ -257,20 +260,29 @@ void PluginManager::process_frame_now(const FrameContext& frame)
         std::lock_guard lock(pipeline_mutex_);
         settings = pipeline_settings_;
     }
+    const auto started = std::chrono::steady_clock::now();
     // First inner stage: optional preparation of an owned raw-frame copy.
     const FrameContext prepared = preprocess_frame(frame, settings);
     PluginResult result;
+    nlohmann::json runtime_settings;
     {
         // Second inner stage: the selected dynamically linked detector.
         // Serialize inference with settings and enable/disable operations.
         std::lock_guard call_lock(active->call_mutex);
         if (!active->plugin->is_enabled()) return;
         result = active->plugin->process(prepared);
+        runtime_settings = active->plugin->get_settings();
     }
     // The plugin only has to fill in detections; the frame it was given and
     // its own identity are known here.
     result.sequence = frame.sequence;
     result.plugin = active_name;
+    const auto finished = std::chrono::steady_clock::now();
+    const auto captured = frame.captured_at == std::chrono::steady_clock::time_point{}
+        ? started : frame.captured_at;
+    result.queue_ms = std::chrono::duration<double, std::milli>(started - captured).count();
+    result.inference_ms = std::chrono::duration<double, std::milli>(finished - started).count();
+    result.latency_ms = std::chrono::duration<double, std::milli>(finished - captured).count();
 
     // Never publish a result from an instance removed during this inference.
     // Hold registry -> result locks so unload cannot clear then get overwritten.
@@ -278,7 +290,11 @@ void PluginManager::process_frame_now(const FrameContext& frame)
     const auto current = plugins_.find(active_name);
     if (active_plugin_name_ != active_name || current == plugins_.end() ||
         current->second != active || active->state != PluginState::Active) return;
+    if (active->settings_revision != settings_revision) return;
+    active->settings = std::move(runtime_settings);
     std::lock_guard lock(result_mutex_);
+    result_source_ = frame.color;
+    result_published_at_ = finished;
     latest_result_ = std::move(result);
     has_result_ = true;
 }
@@ -293,10 +309,21 @@ bool PluginManager::latest_result(PluginResult& result) const
     return true;
 }
 
+bool PluginManager::latest_seek_frame(PluginResult& result, std::shared_ptr<cv::Mat>& source) const
+{
+    std::lock_guard lock(result_mutex_);
+    if (!has_result_ || !result_source_ ||
+        std::chrono::steady_clock::now() - result_published_at_ > std::chrono::seconds(2)) return false;
+    result = latest_result_;
+    source = result_source_;
+    return true;
+}
+
 void PluginManager::clear_result()
 {
     std::lock_guard lock(result_mutex_);
     latest_result_ = {};
+    result_source_.reset();
     has_result_ = false;
 }
 
@@ -307,6 +334,8 @@ void PluginManager::update_plugin_settings(const std::string& name, const nlohma
     if (it != plugins_.end() && it->second && it->second->plugin) {
         std::lock_guard call_lock(it->second->call_mutex);
         it->second->plugin->update_settings(config);
+        it->second->settings = it->second->plugin->get_settings();
+        ++it->second->settings_revision;
     }
 }
 
@@ -329,6 +358,7 @@ bool PluginManager::activate_plugin_unlocked(const std::string& name)
 
     std::lock_guard call_lock(it->second->call_mutex);
     it->second->plugin->set_enabled(true);
+    it->second->settings = it->second->plugin->get_settings();
     it->second->state = PluginState::Active;
     active_plugin_name_ = name;
     return true;
@@ -412,7 +442,6 @@ nlohmann::json PluginManager::get_all_plugin_info() const
     for (const auto& [name, path] : plugin_paths_) {
         const auto loaded = plugins_.find(name);
         if (loaded != plugins_.end() && loaded->second && loaded->second->plugin) {
-            std::lock_guard call_lock(loaded->second->call_mutex);
             const PluginState state = name == loading_plugin_name_
                 ? PluginState::Loading
                 : loaded->second->state;
@@ -421,7 +450,7 @@ nlohmann::json PluginManager::get_all_plugin_info() const
                 {"loaded", true},
                 {"enabled", state == PluginState::Active},
                 {"state", plugin_state_name(state)},
-                {"settings", loaded->second->plugin->get_settings()}
+                {"settings", loaded->second->settings}
             });
         } else {
             result.push_back({

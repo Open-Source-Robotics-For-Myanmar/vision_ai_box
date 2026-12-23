@@ -80,6 +80,8 @@ void UsbCamera::configure()
     capture_.set(cv::CAP_PROP_FRAME_WIDTH, settings_.color_width);
     capture_.set(cv::CAP_PROP_FRAME_HEIGHT, settings_.color_height);
     capture_.set(cv::CAP_PROP_FPS, settings_.color_fps);
+    // Ask V4L2 to keep only the freshest captured frame (driver dependent).
+    capture_.set(cv::CAP_PROP_BUFFERSIZE, 1);
 }
 
 bool UsbCamera::verify_frame()
@@ -187,6 +189,7 @@ void UsbCamera::acquisition_loop()
 
             FrameContext next;
             next.sequence = ++sequence;
+            next.captured_at = std::chrono::steady_clock::now();
             next.color = std::make_shared<cv::Mat>(frame);
             {
                 std::lock_guard lock(fps_mutex_);

@@ -249,6 +249,7 @@ void RealSenseCamera::acquisition_loop()
 
             FrameContext next;
             next.sequence = ++sequence;
+            next.captured_at = std::chrono::steady_clock::now();
             {
                 std::lock_guard lock(fps_mutex_);
                 fps_meter_.record(std::chrono::steady_clock::now());

@@ -1,0 +1,77 @@
+[
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/main.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/main.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/main.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/logging/Logger.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/base_system/Recording.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/base_system/Recording.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system/Recording.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/web_server/WebServer.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/web_server/WebServer.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server/WebServer.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/web_server/H264Stream.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/web_server/H264Stream.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server/H264Stream.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/plugin_manager/PluginManager.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager/PluginManager.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager/PluginManager.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DCAMERA_USB -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DVISION_WEB_ROOT=\\\"/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server\\\" -Dvision_ai_box_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core -I/home/mr_robot/Desktop/Git/vision_ai_box/core/thirdparty -I/home/mr_robot/Desktop/Git/vision_ai_box/core/base_system -I/home/mr_robot/Desktop/Git/vision_ai_box/core/camera -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -I/home/mr_robot/Desktop/Git/vision_ai_box/core/web_server -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -isystem /usr/include/opencv4 -O3 -DNDEBUG -Wall -Wextra -std=gnu++20 -o CMakeFiles/vision_ai_box.dir/camera/UsbCamera.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/camera/UsbCamera.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/camera/UsbCamera.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -Dslow_test_plugin_EXPORTS -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -isystem /usr/include/opencv4 -O3 -DNDEBUG -fPIC -std=gnu++20 -o CMakeFiles/slow_test_plugin.dir/tests/SlowPlugin.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/tests/SlowPlugin.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/tests/SlowPlugin.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/plugin_latency_tests.dir/tests/PluginLatencyTests.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/tests/PluginLatencyTests.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/tests/PluginLatencyTests.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/plugin_latency_tests.dir/plugin_manager/PluginManager.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager/PluginManager.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager/PluginManager.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -I/home/mr_robot/Desktop/Git/vision_ai_box/core/plugin_manager -I/home/mr_robot/Desktop/Git/vision_ai_box/core/logging -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/plugin_latency_tests.dir/logging/Logger.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/seek_view_tests.dir/tests/SeekViewTests.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/tests/SeekViewTests.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/tests/SeekViewTests.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++  -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/recording_clock_tests.dir/__/tests/recording_clock_test.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/tests/recording_clock_test.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/tests/recording_clock_test.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -isystem /usr/include/opencv4 -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/pipeline_tests.dir/tests/PipelineTests.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/tests/PipelineTests.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/tests/PipelineTests.cpp"
+},
+{
+  "directory": "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core",
+  "command": "/usr/bin/c++  -I/home/mr_robot/Desktop/Git/vision_ai_box/core/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/stream_clock_tests.dir/tests/StreamClockTests.cpp.o -c /home/mr_robot/Desktop/Git/vision_ai_box/core/tests/StreamClockTests.cpp",
+  "file": "/home/mr_robot/Desktop/Git/vision_ai_box/core/tests/StreamClockTests.cpp"
+}
+]

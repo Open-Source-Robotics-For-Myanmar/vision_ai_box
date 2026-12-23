@@ -21,6 +21,9 @@ struct PluginInstance {
     IPlugin* plugin{nullptr};
     DestroyPluginFn destroy_fn{nullptr};
     PluginState state{PluginState::Loaded};
+    // Protected by the manager registry mutex; readers never wait for inference.
+    nlohmann::json settings = nlohmann::json::object();
+    std::uint64_t settings_revision{0};
     ~PluginInstance();
     PluginInstance() = default;
     PluginInstance(const PluginInstance&) = delete;
@@ -44,6 +47,7 @@ public:
     nlohmann::json pipeline_info() const;
     void update_pipeline_settings(const nlohmann::json& settings);
     bool latest_result(PluginResult& result) const;
+    bool latest_seek_frame(PluginResult& result, std::shared_ptr<cv::Mat>& source) const;
     void update_plugin_settings(const std::string& name, const nlohmann::json& config);
     nlohmann::json get_all_plugin_info() const;
     bool set_plugin_enabled(const std::string& name, bool enabled);
@@ -77,5 +81,7 @@ private:
 
     mutable std::mutex result_mutex_;
     PluginResult latest_result_;
+    std::shared_ptr<cv::Mat> result_source_;
+    std::chrono::steady_clock::time_point result_published_at_{};
     bool has_result_{false};
 };

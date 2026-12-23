@@ -41,9 +41,9 @@ Options:
       --no-run          Build and test, but do not start the service
 
 Environment:
-  VISION_OPTIMIZE_SIZE=OFF       Disable -Os/-ffunction-sections/-s
-  VISION_BUILD_YOLO26=ON         Build object_detection plugin (needs ONNXRUNTIME_ROOT)
-  VISION_BUILD_FACE_DETECTION=ON Build face_detection plugin (needs ONNXRUNTIME_ROOT)
+  VISION_OPTIMIZE_SIZE=OFF       Speed optimization (default); ON uses size optimization
+  VISION_BUILD_YOLO26=ON         Build object_detection plugin (default ON; needs SDK)
+  VISION_BUILD_FACE_DETECTION=ON Build face_detection plugin (default ON; needs SDK)
   ONNXRUNTIME_ROOT=DIR           Extracted ONNX Runtime C/C++ SDK
   LIBREALSENSE_DIR=DIR           librealsense source root (RealSense backend)
   VISION_AI_BOX_FOURCC=mp4v      Recording codec override

@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,-soname,face_recognition.so -o ../../bin/plugins/face_recognition.so CMakeFiles/face_recognition.dir/FaceRecognitionPlugin.cpp.o  /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.5.4d 

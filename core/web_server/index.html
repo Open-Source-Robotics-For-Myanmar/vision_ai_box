@@ -38,6 +38,16 @@
       align-items: stretch;
     }
     
+    .seek-panel { padding: 12px; border-top: 1px solid var(--panel-border); }
+    .seek-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .seek-controls label { display: flex; align-items: center; gap: 6px; }
+    .seek-status { color: var(--text-muted); margin: 8px 0; font-size: 12px; }
+    .seek-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .seek-crop { margin: 0; min-width: 0; background: #111; border: 1px solid var(--panel-border); }
+    .seek-image { height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .seek-image img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--seek-zoom, 1)); }
+    .seek-crop figcaption { padding: 6px; font-size: 12px; }
+    .plugin-setting input[type="text"], .plugin-setting input[type="number"] { width: 100%; padding: 7px; background: #121212; color: var(--text-main); border: 1px solid var(--panel-border); }
     /* Video Box */
     .video-card { background: var(--panel-bg); border: 1px solid var(--panel-border); position: relative; }
     .video-viewport { width: 100%; height: 480px; background: #000; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
@@ -328,6 +338,16 @@
                 <button id="capture-btn" class="btn btn-secondary">Capture</button>
               </div>
             </div>
+            <section class="seek-panel" aria-label="Detection seek view">
+              <div class="seek-controls">
+                <strong>Seek view</strong>
+                <label><input id="seek-enabled" type="checkbox" checked> Face / human crops</label>
+                <label for="seek-zoom">Zoom <input id="seek-zoom" type="range" min="1" max="4" step="0.25" value="1"></label>
+                <output id="seek-zoom-value" for="seek-zoom">1×</output>
+              </div>
+              <p id="seek-status" class="seek-status" role="status">Waiting for face or human detections.</p>
+              <div id="seek-grid" class="seek-grid"></div>
+            </section>
           </div>
 
         <div class="panel-box plugin-shell main-plugin-panel">

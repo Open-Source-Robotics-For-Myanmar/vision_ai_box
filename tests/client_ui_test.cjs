@@ -5,10 +5,11 @@ const source = fs.readFileSync('core/web_server/app.js', 'utf8');
 function page() {
   const nodes = new Map();
   function element() {
-    return { hidden: false, textContent: '', style: {}, dataset: {},
+    return { hidden: false, textContent: '', style: { setProperty() {} }, dataset: {}, children: [],
+      setAttribute() {},
       classList: { add() {}, remove() {}, toggle() {} },
       addEventListener() {}, removeAttribute() {}, load() {}, pause() {},
-      appendChild() {}, querySelector: () => element() };
+      appendChild(child) { this.children.push(child); }, querySelector: () => element() };
   }
   const document = {
     querySelector(selector) {
@@ -58,6 +59,19 @@ function page() {
   assert.equal(first.nodes.get('#view-video').hidden, true);
   await assert.rejects(vm.runInContext("request('/api/camera/start', {method:'POST'})", first.context), /Session closed/);
   assert.equal(first.calls.filter(c => c.path === '/api/client').length, 1);
+  const seek = page();
+  await new Promise(setImmediate);
+  vm.runInContext(`renderSeekView({plugin:'face_detection', sequence:7, latency_ms:45, crops:[
+    {image:'data:image/jpeg;base64,abc', detection:{label:'face', confidence:0.9}}
+  ]})`, seek.context);
+  assert.equal(seek.nodes.get('#seek-grid').children.length, 1);
+  assert.match(seek.nodes.get('#seek-status').textContent, /Frame 7.*Total 45 ms/);
+  const crop = seek.nodes.get('#seek-grid').children[0];
+  assert.equal(crop.children[0].children[0].alt, 'face crop');
+  assert.equal(crop.children[1].textContent, 'face · 90%');
+  vm.runInContext('resetSeekView()', seek.context);
+  assert.equal(seek.nodes.get('#seek-grid').textContent, '');
+  assert.match(seek.nodes.get('#seek-status').textContent, /Waiting/);
   const second = page();
   await new Promise(setImmediate);
   second.replace();

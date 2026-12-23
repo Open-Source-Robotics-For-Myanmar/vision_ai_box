@@ -1,4 +1,5 @@
 #include "IPlugin.hpp"
+#include "SeekView.hpp"
 #include <opencv2/imgcodecs.hpp>
 #include <cmath>
 #include <iostream>
@@ -34,6 +35,16 @@ int main(int argc, char** argv)
                 box.confidence < 0.25f || box.confidence > 1 || box.class_id < 0)
                 throw std::runtime_error("Invalid normalized detection");
         }
+        const auto crops = make_seek_crops(result, *frame.color);
+        std::size_t targets = 0;
+        for (const auto& detection : result.detections)
+            if (detection.label == "face" || detection.label == "person" || detection.label == "human") ++targets;
+        if (crops.size() != std::min<std::size_t>(6, targets))
+            throw std::runtime_error("Seek crop count does not match detected targets");
+        plugin->update_settings({{"show_labels", false}});
+        const auto hidden_labels = plugin->process(frame);
+        for (const auto& detection : hidden_labels.detections)
+            if (detection.label.empty()) throw std::runtime_error("Semantic labels must survive display toggle");
         plugin->set_enabled(false);
         if (!plugin->process(frame).detections.empty()) throw std::runtime_error("Disabled plugin emitted detections");
         std::cout << nlohmann::json(result).dump(2) << '\n';

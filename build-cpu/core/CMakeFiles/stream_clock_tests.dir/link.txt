@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/stream_clock_tests.dir/tests/StreamClockTests.cpp.o -o ../bin/stream_clock_tests 

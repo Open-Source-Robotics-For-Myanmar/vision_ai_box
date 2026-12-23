@@ -1,0 +1,90 @@
+Start testing: Dec 23 19:40 +0630
+----------------------------------------------------------
+1/5 Testing: plugin_latency_tests
+1/5 Test: plugin_latency_tests
+Command: "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/bin/plugin_latency_tests" "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/test-plugins"
+Directory: /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core
+"plugin_latency_tests" start time: Dec 23 19:40 +0630
+Output:
+----------------------------------------------------------
+[2026-12-23 19:40:27.140] [INFO] [SYSTEM] Session log started: logs/log_2026-12-23_19-40-27_000.log
+[2026-12-23 19:40:27.140] [INFO] [PLUGIN_MGR] Plugin discovered: slow_test_plugin
+[2026-12-23 19:40:27.140] [INFO] [PLUGIN_MGR] Loading plugin: slow_test_plugin
+[2026-12-23 19:40:27.140] [INFO] [PLUGIN_MGR] Plugin successfully loaded: slow_test_plugin
+[2026-12-23 19:40:27.140] [INFO] [PLUGIN_MGR] Active plugin switched to: slow_test_plugin
+[2026-12-23 19:40:27.742] [INFO] [PLUGIN_MGR] Unloading plugin: slow_test_plugin
+[2026-12-23 19:40:27.742] [INFO] [PLUGIN_MGR] Plugin unloaded: slow_test_plugin
+Plugin latency tests passed
+<end of output>
+Test time =   0.61 sec
+----------------------------------------------------------
+Test Passed.
+"plugin_latency_tests" end time: Dec 23 19:40 +0630
+"plugin_latency_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: seek_view_tests
+2/5 Test: seek_view_tests
+Command: "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/bin/seek_view_tests"
+Directory: /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core
+"seek_view_tests" start time: Dec 23 19:40 +0630
+Output:
+----------------------------------------------------------
+Seek view tests passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"seek_view_tests" end time: Dec 23 19:40 +0630
+"seek_view_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: recording_clock_tests
+3/5 Test: recording_clock_tests
+Command: "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/bin/recording_clock_tests"
+Directory: /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core
+"recording_clock_tests" start time: Dec 23 19:40 +0630
+Output:
+----------------------------------------------------------
+Recording timeline tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"recording_clock_tests" end time: Dec 23 19:40 +0630
+"recording_clock_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: pipeline_tests
+4/5 Test: pipeline_tests
+Command: "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/bin/pipeline_tests"
+Directory: /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core
+"pipeline_tests" start time: Dec 23 19:40 +0630
+Output:
+----------------------------------------------------------
+Pipeline tests passed
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"pipeline_tests" end time: Dec 23 19:40 +0630
+"pipeline_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: stream_clock_tests
+5/5 Test: stream_clock_tests
+Command: "/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/bin/stream_clock_tests"
+Directory: /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/core
+"stream_clock_tests" start time: Dec 23 19:40 +0630
+Output:
+----------------------------------------------------------
+stream clock: pts gaps preserve wall time (wall=8.800 media=8.800)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"stream_clock_tests" end time: Dec 23 19:40 +0630
+"stream_clock_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 23 19:40 +0630
