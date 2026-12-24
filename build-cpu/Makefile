@@ -634,6 +634,19 @@ yolo26_smoke/fast:
 .PHONY : yolo26_smoke/fast
 
 #=============================================================================
+# Target rules for targets named onnx_device_tests
+
+# Build rule for target.
+onnx_device_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 onnx_device_tests
+.PHONY : onnx_device_tests
+
+# fast build rule for target.
+onnx_device_tests/fast:
+	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build
+.PHONY : onnx_device_tests/fast
+
+#=============================================================================
 # Target rules for targets named face_detection
 
 # Build rule for target.
@@ -701,6 +714,7 @@ help:
 	@echo "... face_detection_smoke"
 	@echo "... face_recognition"
 	@echo "... object_detection"
+	@echo "... onnx_device_tests"
 	@echo "... pipeline_tests"
 	@echo "... plugin_latency_tests"
 	@echo "... recording_clock_tests"

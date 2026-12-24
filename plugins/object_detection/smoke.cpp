@@ -20,6 +20,8 @@ int main(int argc, char** argv)
         plugin->update_settings({{"model_path", argv[1]}, {"labels_path", argv[2]}});
         auto status = plugin->get_settings();
         if (!status.at("ready").get<bool>()) throw std::runtime_error(status.at("last_error").get<std::string>());
+        std::cerr << "Provider: " << status.at("provider").get<std::string>()
+                  << ", device " << status.at("device_id").get<int>() << '\n';
         FrameContext frame;
         frame.sequence = 1;
         frame.color = std::make_shared<cv::Mat>(cv::imread(argv[3]));

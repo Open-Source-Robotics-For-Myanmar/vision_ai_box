@@ -52,6 +52,7 @@
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/example/CMakeFiles/rebuild_cache.dir
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/object_detection.dir
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/yolo26_smoke.dir
+/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/onnx_device_tests.dir
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/test.dir
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/edit_cache.dir
 /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/plugins/object_detection/CMakeFiles/rebuild_cache.dir

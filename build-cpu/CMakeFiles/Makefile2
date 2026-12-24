@@ -209,6 +209,7 @@ plugins/face_recognition/clean: plugins/face_recognition/CMakeFiles/face_recogni
 # Recursive "all" directory target.
 plugins/object_detection/all: plugins/object_detection/CMakeFiles/object_detection.dir/all
 plugins/object_detection/all: plugins/object_detection/CMakeFiles/yolo26_smoke.dir/all
+plugins/object_detection/all: plugins/object_detection/CMakeFiles/onnx_device_tests.dir/all
 .PHONY : plugins/object_detection/all
 
 # Recursive "preinstall" directory target.
@@ -218,6 +219,7 @@ plugins/object_detection/preinstall:
 # Recursive "clean" directory target.
 plugins/object_detection/clean: plugins/object_detection/CMakeFiles/object_detection.dir/clean
 plugins/object_detection/clean: plugins/object_detection/CMakeFiles/yolo26_smoke.dir/clean
+plugins/object_detection/clean: plugins/object_detection/CMakeFiles/onnx_device_tests.dir/clean
 .PHONY : plugins/object_detection/clean
 
 #=============================================================================
@@ -955,7 +957,7 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 core/CMakeFiles/vision_ai_box.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/vision_ai_box.dir/build.make core/CMakeFiles/vision_ai_box.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/vision_ai_box.dir/build.make core/CMakeFiles/vision_ai_box.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=26,27,28,29,30,31,32,33 "Built target vision_ai_box"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=28,29,30,31,32,33,34,35 "Built target vision_ai_box"
 .PHONY : core/CMakeFiles/vision_ai_box.dir/all
 
 # Build rule for subdir invocation for target.
@@ -981,7 +983,7 @@ core/CMakeFiles/vision_ai_box.dir/clean:
 core/CMakeFiles/slow_test_plugin.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/slow_test_plugin.dir/build.make core/CMakeFiles/slow_test_plugin.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/slow_test_plugin.dir/build.make core/CMakeFiles/slow_test_plugin.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=22,23 "Built target slow_test_plugin"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=24,25 "Built target slow_test_plugin"
 .PHONY : core/CMakeFiles/slow_test_plugin.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1007,7 +1009,7 @@ core/CMakeFiles/slow_test_plugin.dir/clean:
 core/CMakeFiles/plugin_latency_tests.dir/all: core/CMakeFiles/slow_test_plugin.dir/all
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/plugin_latency_tests.dir/build.make core/CMakeFiles/plugin_latency_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/plugin_latency_tests.dir/build.make core/CMakeFiles/plugin_latency_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=14,15,16,17 "Built target plugin_latency_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=16,17,18,19 "Built target plugin_latency_tests"
 .PHONY : core/CMakeFiles/plugin_latency_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1033,7 +1035,7 @@ core/CMakeFiles/plugin_latency_tests.dir/clean:
 core/CMakeFiles/seek_view_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/seek_view_tests.dir/build.make core/CMakeFiles/seek_view_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/seek_view_tests.dir/build.make core/CMakeFiles/seek_view_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=20,21 "Built target seek_view_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=22,23 "Built target seek_view_tests"
 .PHONY : core/CMakeFiles/seek_view_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1059,7 +1061,7 @@ core/CMakeFiles/seek_view_tests.dir/clean:
 core/CMakeFiles/recording_clock_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/recording_clock_tests.dir/build.make core/CMakeFiles/recording_clock_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/recording_clock_tests.dir/build.make core/CMakeFiles/recording_clock_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=18,19 "Built target recording_clock_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=20,21 "Built target recording_clock_tests"
 .PHONY : core/CMakeFiles/recording_clock_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1085,7 +1087,7 @@ core/CMakeFiles/recording_clock_tests.dir/clean:
 core/CMakeFiles/pipeline_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/pipeline_tests.dir/build.make core/CMakeFiles/pipeline_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/pipeline_tests.dir/build.make core/CMakeFiles/pipeline_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=12,13 "Built target pipeline_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=14,15 "Built target pipeline_tests"
 .PHONY : core/CMakeFiles/pipeline_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1111,7 +1113,7 @@ core/CMakeFiles/pipeline_tests.dir/clean:
 core/CMakeFiles/stream_clock_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/stream_clock_tests.dir/build.make core/CMakeFiles/stream_clock_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f core/CMakeFiles/stream_clock_tests.dir/build.make core/CMakeFiles/stream_clock_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=24,25 "Built target stream_clock_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=26,27 "Built target stream_clock_tests"
 .PHONY : core/CMakeFiles/stream_clock_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1215,7 +1217,7 @@ plugins/object_detection/CMakeFiles/object_detection.dir/clean:
 plugins/object_detection/CMakeFiles/yolo26_smoke.dir/all: plugins/object_detection/CMakeFiles/object_detection.dir/all
 	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build.make plugins/object_detection/CMakeFiles/yolo26_smoke.dir/depend
 	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build.make plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=34,35,36 "Built target yolo26_smoke"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=36,37,38 "Built target yolo26_smoke"
 .PHONY : plugins/object_detection/CMakeFiles/yolo26_smoke.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1233,6 +1235,32 @@ yolo26_smoke: plugins/object_detection/CMakeFiles/yolo26_smoke.dir/rule
 plugins/object_detection/CMakeFiles/yolo26_smoke.dir/clean:
 	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build.make plugins/object_detection/CMakeFiles/yolo26_smoke.dir/clean
 .PHONY : plugins/object_detection/CMakeFiles/yolo26_smoke.dir/clean
+
+#=============================================================================
+# Target rules for target plugins/object_detection/CMakeFiles/onnx_device_tests.dir
+
+# All Build rule for target.
+plugins/object_detection/CMakeFiles/onnx_device_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles --progress-num=12,13 "Built target onnx_device_tests"
+.PHONY : plugins/object_detection/CMakeFiles/onnx_device_tests.dir/all
+
+# Build rule for subdir invocation for target.
+plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 plugins/object_detection/CMakeFiles/onnx_device_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu/CMakeFiles 0
+.PHONY : plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule
+
+# Convenience name for target.
+onnx_device_tests: plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule
+.PHONY : onnx_device_tests
+
+# clean rule for target.
+plugins/object_detection/CMakeFiles/onnx_device_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/clean
+.PHONY : plugins/object_detection/CMakeFiles/onnx_device_tests.dir/clean
 
 #=============================================================================
 # Target rules for target plugins/face_detection/CMakeFiles/face_detection.dir

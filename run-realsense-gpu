@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Configure/build/test/run native RealSense + ONNX CUDA inference.
+set -euo pipefail
+TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export VISION_GPU_ENV="${VISION_GPU_ENV:-$HOME/.local/share/vision-ai-box/gpu-env}"
+export ONNXRUNTIME_ROOT="${VISION_GPU_SDK:-$HOME/.local/onnxruntime-gpu/1.23.2}"
+export LIBREALSENSE_DIR="${LIBREALSENSE_DIR:-$HOME/.local/librealsense/2.58.1}"
+[[ -x "$VISION_GPU_ENV/bin/python" ]] || { echo 'Run scripts/setup_onnx_gpu.sh first.' >&2; exit 1; }
+[[ -f "$ONNXRUNTIME_ROOT/lib/libonnxruntime_providers_cuda.so" ]] || {
+  echo 'ONNXRUNTIME_ROOT must point to a GPU SDK. Run scripts/setup_onnx_gpu.sh.' >&2; exit 1;
+}
+CUDA_LIB_PATHS="$("$VISION_GPU_ENV/bin/python" - <<'PY'
+from pathlib import Path
+import site
+paths = [str(path) for root in site.getsitepackages()
+         for path in sorted((Path(root) / 'nvidia').glob('*/lib')) if path.is_dir()]
+print(':'.join(paths))
+PY
+)"
+export LD_LIBRARY_PATH="$ONNXRUNTIME_ROOT/lib:$LIBREALSENSE_DIR/lib:$CUDA_LIB_PATHS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export CAMERA=REALSENSE
+export VISION_INFERENCE_DEVICE=cuda
+export VISION_BUILD_FACE_DETECTION=ON
+export VISION_BUILD_YOLO26=ON
+export VISION_OPTIMIZE_SIZE=OFF
+export BUILD_DIR="${BUILD_DIR:-$TASK_ROOT/build-realsense-gpu}"
+export JOBS="${JOBS:-4}"
+exec "$TASK_ROOT/automation" "$@"

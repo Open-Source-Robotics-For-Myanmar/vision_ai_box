@@ -1,4 +1,9 @@
-# Vision AI Box — Native CPU ဖြင့် build / run လုပ်နည်း
+# Vision AI Box — Native ဖြင့် build / run လုပ်နည်း
+
+**RealSense + NVIDIA GPU သုံးရန်** — [မြန်မာလို setup / run လမ်းညွှန်](docs/REALSENSE_GPU_MM.md)
+ကို ကြည့်ပါ။ SDK/runtime ပြင်ဆင်ပြီးရင် `./run-realsense-gpu` နဲ့ build → test → run လုပ်နိုင်ပါတယ်။
+
+အောက်ပါအပိုင်းက USB camera + CPU အတွက် ဖြစ်ပါတယ်။
 
 ဤလမ်းညွှန်သည် **Ubuntu / Debian Linux ပေါ်တွင် USB camera နှင့် CPU ကိုသုံးပြီး**
 project ကို build လုပ်ကာ web dashboard မှ အသုံးပြုရန် ဖြစ်ပါတယ်။
@@ -7,8 +12,8 @@ project ကို build လုပ်ကာ web dashboard မှ အသုံး�
 
 App မှာ အောက်ပါ detection extension နှစ်ခု ပါဝင်ပါတယ်။
 
-- **RetinaFace · CPU** — မျက်နှာ detect လုပ်ရန်။
-- **YOLO · CPU** — လူနှင့် အခြား object များ detect လုပ်ရန်။ Default model က YOLO26 Nano ဖြစ်ပါတယ်။
+- **RetinaFace** — မျက်နှာ detect လုပ်ရန်။
+- **YOLO** — လူနှင့် အခြား object များ detect လုပ်ရန်။ Default model က YOLO26 Nano ဖြစ်ပါတယ်။
 
 Web panel မှာ extension ပြောင်းရွေးနိုင်ပြီး **Seek view** မှာ မျက်နှာ/လူကို crop
 လုပ်ပြကာ **1×–4× zoom** ဆွဲနိုင်ပါတယ်။ တစ်ကြိမ်မှာ model တစ်ခုသာ အလုပ်လုပ်ပါတယ်။
@@ -205,7 +210,7 @@ VISION_AI_BOX_PORT=18080 ./build-cpu/bin/vision_ai_box
 ### Web panel မှ အသုံးပြုနည်း
 
 1. Camera ချိတ်ထားပြီး **Camera Power** ဖွင့်ထားပါ။
-2. **Choose AI Vision Mode** မှာ **RetinaFace · CPU** သို့မဟုတ် **YOLO · CPU** ကို ရွေးပါ။
+2. **Choose AI Vision Mode** မှာ **RetinaFace** သို့မဟုတ် **YOLO** ကို ရွေးပါ။
 3. Settings မှာ **CPU model ready** ဖြစ်မဖြစ် စစ်ပါ။ Error ရှိရင် model path ကို ပြင်ပြီး **Save Settings** နှိပ်ပါ။
 4. **Seek view → Face / human crops** ဖွင့်ထားရင် RetinaFace အတွက် မျက်နှာ၊ YOLO အတွက် လူ crop များကို ပြပါတယ်။ **Zoom** slider နဲ့ ချဲ့ကြည့်နိုင်ပါတယ်။
 5. Confidence threshold၊ CPU threads နဲ့ stream labels ကို settings မှာ ပြင်နိုင်ပါတယ်။

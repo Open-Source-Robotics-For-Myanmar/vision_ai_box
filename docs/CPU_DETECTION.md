@@ -1,7 +1,8 @@
 # CPU detection extensions and seek view
 
 RetinaFace (`face_detection.so`) and YOLO26 (`object_detection.so`) are built by
-default. Both use ONNX Runtime CPU only. Select either card under **Choose AI
+default. Both default to ONNX Runtime CPU. CUDA can be selected with a GPU runtime; see
+[RealSense + NVIDIA setup](REALSENSE_GPU_MM.md). Select either card under **Choose AI
 Vision Mode**; switching unloads the outgoing extension. Weights are downloaded
 separately and excluded from Git.
 
@@ -50,11 +51,11 @@ so Release uses speed optimization. For a core-only build without ONNX Runtime,
 set both detector options OFF. `automation` accepts the same options through
 environment variables, e.g. `ONNXRUNTIME_ROOT=/path/to/sdk ./automation`.
 
-Open `http://<device-ip>:8080`. Choose **RetinaFace · CPU** or **YOLO · CPU**.
+Open `http://<device-ip>:8080`. Choose **RetinaFace** or **YOLO**.
 Settings show model readiness and load errors. Edit model paths, confidence,
 CPU threads (1–32, default 2), and label display, then Save Settings. A changed
 model path or thread count reloads the session; saving a failed model retries it.
-No GPU/NPU provider is enabled. CPU thread spinning is disabled to leave capacity
+This CPU setup does not enable a GPU/NPU provider. CPU thread spinning is disabled to leave capacity
 for capture, recording, HTTP and H.264 encoding.
 [ONNX Runtime threading](https://onnxruntime.ai/docs/performance/tune-performance/threading.html)
 describes these controls.

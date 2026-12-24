@@ -167,6 +167,13 @@ double RealSenseCamera::measured_fps() const
 bool RealSenseCamera::check_device_state() const noexcept
 {
     std::lock_guard lock(lifecycle_mutex_);
+    // The active pipeline owns the stream. Querying the context independently
+    // while it is running can report a transiently empty device list and make
+    // the reconnect monitor stop a healthy camera.
+    if (running_) {
+        return true;
+    }
+
     try {
         const auto devices = ctx_.query_devices();
         if (devices.size() == 0) {
@@ -191,6 +198,23 @@ bool RealSenseCamera::check_device_state() const noexcept
     } catch (const std::exception&) {
         return false;
     }
+}
+
+void RealSenseCamera::fail_acquisition(const std::string& reason) noexcept
+{
+    logger_.log(LogLevel::WARN, "CAMERA", "RealSense stream stopped: " + reason);
+    running_ = false;
+    processing_enabled_ = false;
+
+    std::lock_guard pipeline_lock(pipeline_mutex_);
+    if (initialized_) {
+        try {
+            pipeline_.stop();
+        } catch (const rs2::error&) {
+        } catch (const std::exception&) {
+        }
+    }
+    initialized_ = false;
 }
 
 bool RealSenseCamera::latest_frame(FrameContext& frame)
@@ -283,11 +307,11 @@ void RealSenseCamera::acquisition_loop()
                 }
             }
         } catch (const rs2::error& error) {
-            logger_.log(LogLevel::WARN, "CAMERA", "Hot unplug detected: camera disconnected");
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            fail_acquisition(error.what());
+            break;
         } catch (const std::exception& error) {
-            logger_.log(LogLevel::WARN, "CAMERA", "Hot unplug detected: camera disconnected");
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            fail_acquisition(error.what());
+            break;
         }
     }
 }

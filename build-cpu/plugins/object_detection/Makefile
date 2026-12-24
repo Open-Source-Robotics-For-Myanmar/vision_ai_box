@@ -154,6 +154,20 @@ yolo26_smoke/fast:
 	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build.make plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build
 .PHONY : yolo26_smoke/fast
 
+# Convenience name for target.
+plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule:
+	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule
+.PHONY : plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule
+
+# Convenience name for target.
+onnx_device_tests: plugins/object_detection/CMakeFiles/onnx_device_tests.dir/rule
+.PHONY : onnx_device_tests
+
+# fast build rule for target.
+onnx_device_tests/fast:
+	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build
+.PHONY : onnx_device_tests/fast
+
 Yolo26Plugin.o: Yolo26Plugin.cpp.o
 .PHONY : Yolo26Plugin.o
 
@@ -202,6 +216,30 @@ __/__/core/logging/Logger.cpp.s:
 	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/yolo26_smoke.dir/build.make plugins/object_detection/CMakeFiles/yolo26_smoke.dir/__/__/core/logging/Logger.cpp.s
 .PHONY : __/__/core/logging/Logger.cpp.s
 
+__/__/core/tests/OnnxDeviceTests.o: __/__/core/tests/OnnxDeviceTests.cpp.o
+.PHONY : __/__/core/tests/OnnxDeviceTests.o
+
+# target to build an object file
+__/__/core/tests/OnnxDeviceTests.cpp.o:
+	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/__/__/core/tests/OnnxDeviceTests.cpp.o
+.PHONY : __/__/core/tests/OnnxDeviceTests.cpp.o
+
+__/__/core/tests/OnnxDeviceTests.i: __/__/core/tests/OnnxDeviceTests.cpp.i
+.PHONY : __/__/core/tests/OnnxDeviceTests.i
+
+# target to preprocess a source file
+__/__/core/tests/OnnxDeviceTests.cpp.i:
+	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/__/__/core/tests/OnnxDeviceTests.cpp.i
+.PHONY : __/__/core/tests/OnnxDeviceTests.cpp.i
+
+__/__/core/tests/OnnxDeviceTests.s: __/__/core/tests/OnnxDeviceTests.cpp.s
+.PHONY : __/__/core/tests/OnnxDeviceTests.s
+
+# target to generate assembly for a file
+__/__/core/tests/OnnxDeviceTests.cpp.s:
+	cd /home/mr_robot/Desktop/Git/vision_ai_box/build-cpu && $(MAKE) $(MAKESILENT) -f plugins/object_detection/CMakeFiles/onnx_device_tests.dir/build.make plugins/object_detection/CMakeFiles/onnx_device_tests.dir/__/__/core/tests/OnnxDeviceTests.cpp.s
+.PHONY : __/__/core/tests/OnnxDeviceTests.cpp.s
+
 smoke.o: smoke.cpp.o
 .PHONY : smoke.o
 
@@ -236,6 +274,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... object_detection"
+	@echo "... onnx_device_tests"
 	@echo "... yolo26_smoke"
 	@echo "... Yolo26Plugin.o"
 	@echo "... Yolo26Plugin.i"
@@ -243,6 +282,9 @@ help:
 	@echo "... __/__/core/logging/Logger.o"
 	@echo "... __/__/core/logging/Logger.i"
 	@echo "... __/__/core/logging/Logger.s"
+	@echo "... __/__/core/tests/OnnxDeviceTests.o"
+	@echo "... __/__/core/tests/OnnxDeviceTests.i"
+	@echo "... __/__/core/tests/OnnxDeviceTests.s"
 	@echo "... smoke.o"
 	@echo "... smoke.i"
 	@echo "... smoke.s"

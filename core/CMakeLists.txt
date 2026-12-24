@@ -25,7 +25,7 @@ set(INCLUDE_DIR ${PROJECT_ROOT}/include)
 set(THIRDPARTY_ROOT ${PROJECT_ROOT}/thirdparty_libraries)
 
 # External Library Root Paths (Configurable via Cache)
-set(LIBREALSENSE_DIR "${PROJECT_ROOT}/../../librealsense" CACHE PATH "Path to librealsense root")
+set(LIBREALSENSE_DIR "${PROJECT_ROOT}/../../librealsense" CACHE PATH "RealSense SDK install prefix or librealsense source root")
 
 
 # ============================================================
@@ -81,18 +81,28 @@ if(CAMERA STREQUAL "USB")
 elseif(CAMERA STREQUAL "REALSENSE")
     message(STATUS "Configuring RealSense Camera Backend...")
     
-    set(LIBREALSENSE_LIBRARY
-        ${LIBREALSENSE_DIR}/build/Release/librealsense2.so.2.58.4
-    )
-    if(NOT EXISTS "${LIBREALSENSE_LIBRARY}")
-        message(FATAL_ERROR "librealsense not found at: ${LIBREALSENSE_LIBRARY}")
+    # Prefer the SDK's exported target, including its transitive dependencies.
+    # LIBREALSENSE_DIR accepts an installed SDK prefix or a source checkout.
+    find_package(realsense2 CONFIG QUIET HINTS
+        "${LIBREALSENSE_DIR}"
+        "${LIBREALSENSE_DIR}/lib/cmake/realsense2"
+        "${LIBREALSENSE_DIR}/lib64/cmake/realsense2")
+    if(NOT TARGET realsense2::realsense2)
+        find_path(VISION_REALSENSE_INCLUDE_DIR librealsense2/rs.hpp
+            HINTS "${LIBREALSENSE_DIR}/include")
+        find_library(VISION_REALSENSE_LIBRARY NAMES realsense2
+            HINTS "${LIBREALSENSE_DIR}/lib" "${LIBREALSENSE_DIR}/lib64"
+                  "${LIBREALSENSE_DIR}/build/Release" "${LIBREALSENSE_DIR}/build")
+        if(NOT VISION_REALSENSE_INCLUDE_DIR OR NOT VISION_REALSENSE_LIBRARY)
+            message(FATAL_ERROR
+                "RealSense C++ SDK not found. Install librealsense2-dev or set "
+                "-DLIBREALSENSE_DIR=/path/to/installed/sdk (include/ and lib/ required).")
+        endif()
+        add_library(realsense2::realsense2 UNKNOWN IMPORTED)
+        set_target_properties(realsense2::realsense2 PROPERTIES
+            IMPORTED_LOCATION "${VISION_REALSENSE_LIBRARY}"
+            INTERFACE_INCLUDE_DIRECTORIES "${VISION_REALSENSE_INCLUDE_DIR}")
     endif()
-
-    add_library(realsense2::realsense2 SHARED IMPORTED)
-    set_target_properties(realsense2::realsense2 PROPERTIES
-        IMPORTED_LOCATION ${LIBREALSENSE_LIBRARY}
-        INTERFACE_INCLUDE_DIRECTORIES ${LIBREALSENSE_DIR}/include
-    )
     set(CAMERA_SOURCES camera/RealSenseCamera.cpp)
     set(CAMERA_DEFINITION CAMERA_REALSENSE)
 else()

@@ -22,3 +22,10 @@ target_include_directories(yolo26_smoke PRIVATE
     "${PROJECT_SOURCE_DIR}/core/include" "${PROJECT_SOURCE_DIR}/core/logging" ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(yolo26_smoke PRIVATE object_detection ${OpenCV_LIBS} nlohmann_json::nlohmann_json)
 set_target_properties(yolo26_smoke PROPERTIES ENABLE_EXPORTS ON RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+if(BUILD_TESTING)
+    add_executable(onnx_device_tests "${PROJECT_SOURCE_DIR}/core/tests/OnnxDeviceTests.cpp")
+    target_include_directories(onnx_device_tests PRIVATE "${PROJECT_SOURCE_DIR}/core/include" "${ONNXRUNTIME_INCLUDE_DIR}")
+    target_link_libraries(onnx_device_tests PRIVATE "${ONNXRUNTIME_LIBRARY}")
+    add_test(NAME onnx_device_tests COMMAND onnx_device_tests)
+endif()

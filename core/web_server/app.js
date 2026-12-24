@@ -806,7 +806,7 @@ function renderPluginList(plugins) {
     radio.checked = isSelected;
 
     const text = document.createElement('span');
-    text.textContent = ({face_detection: 'RetinaFace · CPU', object_detection: 'YOLO · CPU'})[plugin.name] || plugin.name || 'Unknown plugin';
+    text.textContent = ({face_detection: 'RetinaFace', object_detection: 'YOLO'})[plugin.name] || plugin.name || 'Unknown plugin';
     text.className = 'plugin-card-name';
 
     const icon = document.createElement('span');
@@ -906,9 +906,26 @@ function renderPluginSettings(plugin) {
   if (plugin.name === 'face_detection' || plugin.name === 'object_detection') {
     const health = document.createElement('p');
     health.className = 'plugin-settings-subtitle';
-    health.textContent = settings.ready ? 'CPU model ready' : (settings.last_error || 'Model is not loaded');
+    health.textContent = settings.ready ? `${settings.provider || 'CPU'} model ready` : (settings.last_error || 'Model is not loaded');
     pluginSettings.appendChild(health);
-    const fields = [['model_path', 'ONNX model path', 'text'], ['cpu_threads', 'CPU threads (1–32)', 'number']];
+    const deviceRow = document.createElement('div');
+    deviceRow.className = 'plugin-setting';
+    const deviceLabel = document.createElement('label');
+    deviceLabel.textContent = 'Compute device';
+    const deviceSelect = document.createElement('select');
+    deviceSelect.setAttribute('aria-label', 'Compute device');
+    for (const [value, name] of [['cuda', 'NVIDIA GPU (CUDA)'], ['cpu', 'CPU']]) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = name;
+      deviceSelect.appendChild(option);
+    }
+    deviceSelect.value = settings.execution_provider || 'cpu';
+    deviceRow.appendChild(deviceLabel);
+    deviceRow.appendChild(deviceSelect);
+    pluginSettings.appendChild(deviceRow);
+    modelInputs.execution_provider = deviceSelect;
+    const fields = [['model_path', 'ONNX model path', 'text'], ['cpu_threads', 'CPU threads (1–32)', 'number'], ['device_id', 'GPU device ID (0–31)', 'number']];
     if (plugin.name === 'object_detection') fields.push(['labels_path', 'Labels JSON path', 'text']);
     for (const [key, labelText, type] of fields) {
       const row = document.createElement('div');
@@ -917,9 +934,9 @@ function renderPluginSettings(plugin) {
       label.textContent = labelText;
       const input = document.createElement('input');
       input.type = type;
-      input.value = settings[key] ?? (type === 'number' ? 2 : '');
+      input.value = settings[key] ?? (key === 'device_id' ? 0 : type === 'number' ? 2 : '');
       input.setAttribute('aria-label', labelText);
-      if (type === 'number') { input.min = '1'; input.max = '32'; input.step = '1'; }
+      if (type === 'number') { input.min = key === 'device_id' ? '0' : '1'; input.max = key === 'device_id' ? '31' : '32'; input.step = '1'; }
       row.appendChild(label);
       row.appendChild(input);
       pluginSettings.appendChild(row);

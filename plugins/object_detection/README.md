@@ -66,3 +66,5 @@ Dashboard → Plugins → `object_detection` ရွေးပါ။ Confidence th
 CUDA/TensorRT acceleration မပါသေးပါ။ Large model CPU FPS သည် hardware ပေါ်မူတည်သည်။ ဒီ environment တွင် OpenCV/ONNX Runtime development dependencies နှင့် weights မရှိသဖြင့် build/real-model inference မအတည်ပြုရသေးပါ။
 
 ကိုးကား: [YOLO26](https://docs.ultralytics.com/models/yolo26/), [Export contract](https://docs.ultralytics.com/modes/export/), [ONNX Runtime C++](https://onnxruntime.ai/docs/api/c/struct_ort_1_1_session.html)။
+
+NVIDIA GPU (CUDA) ကို ရွေးသုံးရန် [RealSense + GPU လမ်းညွှန်](../../docs/REALSENSE_GPU_MM.md) ကိုကြည့်ပါ။ CPU က default ဖြစ်ပြီး GPU launcher က CUDA ကို ရွေးပေးပါတယ်။

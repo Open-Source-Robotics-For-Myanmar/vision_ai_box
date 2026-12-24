@@ -12,6 +12,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -42,6 +43,7 @@ private:
     void configure_alignment();
     void apply_sensor_defaults(rs2::sensor& sensor);
     void configure_sensor_defaults(const rs2::device& device);
+    void fail_acquisition(const std::string& reason) noexcept;
     void acquisition_loop();
 
     Logger& logger_;

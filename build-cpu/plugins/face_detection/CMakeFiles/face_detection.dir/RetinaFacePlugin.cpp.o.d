@@ -355,12 +355,7 @@ plugins/face_detection/CMakeFiles/face_detection.dir/RetinaFacePlugin.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.hpp \
- /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
- /usr/include/c++/11/bits/deque.tcc /usr/include/c++/11/fstream \
- /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
- /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
- /usr/include/c++/11/bits/fstream.tcc \
+ /home/mr_robot/Desktop/Git/vision_ai_box/core/include/OnnxDevice.hpp \
  /home/mr_robot/.local/onnxruntime/1.24.3/include/onnxruntime_cxx_api.h \
  /home/mr_robot/.local/onnxruntime/1.24.3/include/onnxruntime_c_api.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stdbool.h \
@@ -368,5 +363,11 @@ plugins/face_detection/CMakeFiles/face_detection.dir/RetinaFacePlugin.cpp.o: \
  /home/mr_robot/.local/onnxruntime/1.24.3/include/onnxruntime_float16.h \
  /usr/include/c++/11/variant \
  /home/mr_robot/.local/onnxruntime/1.24.3/include/onnxruntime_cxx_inline.h \
+ /home/mr_robot/Desktop/Git/vision_ai_box/core/logging/Logger.hpp \
+ /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
+ /usr/include/c++/11/bits/deque.tcc /usr/include/c++/11/fstream \
+ /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
+ /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
+ /usr/include/c++/11/bits/fstream.tcc \
  /usr/include/opencv4/opencv2/imgproc.hpp \
  /usr/include/opencv4/opencv2/imgproc/segmentation.hpp

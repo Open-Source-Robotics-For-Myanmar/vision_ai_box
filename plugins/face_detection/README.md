@@ -41,3 +41,5 @@ checks that a disabled plugin emits nothing, and prints JSON. No face found
 is not an error. `VISION_FACE_MODEL` overrides the default model path.
 
 Both CPU detectors now build by default. See [CPU setup and seek view](../../docs/CPU_DETECTION.md) for dashboard model paths, CPU threads and crop/zoom controls.
+
+NVIDIA GPU (CUDA) ကို ရွေးသုံးရန် [RealSense + GPU လမ်းညွှန်](../../docs/REALSENSE_GPU_MM.md) ကိုကြည့်ပါ။ CPU က default ဖြစ်ပြီး GPU launcher က CUDA ကို ရွေးပေးပါတယ်။

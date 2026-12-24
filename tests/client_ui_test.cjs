@@ -8,7 +8,7 @@ function page() {
     return { hidden: false, textContent: '', style: { setProperty() {} }, dataset: {}, children: [],
       setAttribute() {},
       classList: { add() {}, remove() {}, toggle() {} },
-      addEventListener() {}, removeAttribute() {}, load() {}, pause() {},
+      addEventListener(name, handler) { (this.handlers ||= {})[name] = handler; }, removeAttribute() {}, load() {}, pause() {},
       appendChild(child) { this.children.push(child); }, querySelector: () => element() };
   }
   const document = {
@@ -16,7 +16,7 @@ function page() {
       if (!nodes.has(selector)) nodes.set(selector, element());
       return nodes.get(selector);
     },
-    querySelectorAll: () => [], createElement: () => element()
+    querySelectorAll: () => [], createElement: (tag) => ({ ...element(), tagName: tag })
   };
   const calls = [], events = [];
   let replaced = false;
@@ -72,6 +72,25 @@ function page() {
   vm.runInContext('resetSeekView()', seek.context);
   assert.equal(seek.nodes.get('#seek-grid').textContent, '');
   assert.match(seek.nodes.get('#seek-status').textContent, /Waiting/);
+  const devices = page();
+  await new Promise(setImmediate);
+  vm.runInContext(`renderPluginSettings({name:'object_detection',loaded:true,state:'active',settings:{
+    ready:true,provider:'CUDA',execution_provider:'cuda',device_id:0,cpu_threads:2,
+    model_path:'test.onnx',labels_path:'test.names.json'
+  }})`, devices.context);
+  const form = devices.nodes.get('#plugin-settings');
+  assert(form.children.some(node => node.textContent === 'CUDA model ready'));
+  const compute = form.children.flatMap(node => node.children).find(node => node.tagName === 'select');
+  assert.equal(compute.value, 'cuda');
+  assert.equal(compute.children[0].textContent, 'NVIDIA GPU (CUDA)');
+  compute.value = 'cpu';
+  const save = form.children.find(node => node.textContent === 'Save Settings');
+  await save.handlers.click();
+  const update = devices.calls.find(call => call.path === '/api/plugins/settings');
+  const saved = JSON.parse(update.options.body).settings;
+  assert.equal(saved.execution_provider, 'cpu');
+  assert.equal(saved.device_id, 0);
+  assert.equal(saved.cpu_threads, 2);
   const second = page();
   await new Promise(setImmediate);
   second.replace();

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/onnx_device_tests.dir/__/__/core/tests/OnnxDeviceTests.cpp.o -o onnx_device_tests  -Wl,-rpath,/home/mr_robot/.local/onnxruntime/1.24.3/lib /home/mr_robot/.local/onnxruntime/1.24.3/lib/libonnxruntime.so 

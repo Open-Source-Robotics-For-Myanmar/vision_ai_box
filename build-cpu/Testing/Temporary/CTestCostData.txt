@@ -1,6 +1,7 @@
-plugin_latency_tests 1 0.60588
-seek_view_tests 1 0.0399393
-recording_clock_tests 1 0.00293858
-pipeline_tests 1 0.107152
-stream_clock_tests 1 0.0014336
+plugin_latency_tests 3 0.20531
+seek_view_tests 3 0.0758318
+recording_clock_tests 3 0.00361205
+pipeline_tests 3 0.144106
+stream_clock_tests 3 0.00180229
+onnx_device_tests 1 0.0138502
 ---

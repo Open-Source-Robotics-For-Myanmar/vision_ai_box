@@ -219,12 +219,18 @@ ROCK 5B CPU ပေါ်တွင်လေးနိုင်ပြီး live FP
 
 ## 8. RealSense ကင်မရာအကြောင်း
 
-ဤ project ၏ USB mode ကို အဓိက deployment လမ်းကြောင်းအဖြစ် အကြံပြုသည်။ လက်ရှိ
-`CMakeLists.txt` သည် RealSense library ကို source tree ပြင်ပရှိ
-`build/Release/librealsense2.so.2.58.4` တိကျသော path မှရှာသည်။ ROCK 5B kernel,
-librealsense build/version နှင့် USB behavior ကို သီးခြားစစ်ဆေးပြီးမှ
-`CAMERA=REALSENSE` သုံးပါ။ ပုံမှန် apt install တစ်ခုတည်းဖြင့် အလုပ်လုပ်မည်ဟု
-မယူဆပါနှင့်။
+USB camera အစား RealSense သုံးလိုပါက SDK သင့်တော်သော architecture ပေါ်တွင်
+တင်ဆင်ပြီး `CAMERA=REALSENSE` ဖြင့် build လုပ်ပါ။ CMake သည် installed
+`realsense2` package ကိုရှာပြီး၊ မတွေ့ပါက `LIBREALSENSE_DIR` ထဲရှိ `include/`
+နှင့် `lib/` ကိုအသုံးပြုနိုင်သည်။ အခြား guide ရှိ
+[`docs/REALSENSE_GPU_MM.md`](REALSENSE_GPU_MM.md) သည် x86_64 + NVIDIA CUDA setup
+အတွက်ဖြစ်သည်။
+
+**ROCK 5B GPU ကန့်သတ်ချက်:** အဆိုပါ CUDA setup script သည် Linux `x86_64` ကို
+လိုအပ်ပြီး၊ ROCK 5B သည် `aarch64`/RK3588 ဖြစ်သောကြောင့် တိုက်ရိုက်မသုံးနိုင်ပါ။
+ROCK 5B ပေါ် RealSense camera build လုပ်နိုင်သော်လည်း ONNX Runtime CPU သာ
+အသုံးပြုရန်မျှော်လင့်ပါ။ NVIDIA CUDA သို့မဟုတ် RKNN/NPU အတွက် သီးခြား platform
+integration လိုအပ်သည်။
 
 ## 9. ထုတ်လုပ်မှုအသုံးမပြုမီ စစ်ဆေးရန်
 

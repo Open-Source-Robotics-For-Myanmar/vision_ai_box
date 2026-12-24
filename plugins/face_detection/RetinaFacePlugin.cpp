@@ -1,4 +1,5 @@
 #include "IPlugin.hpp"
+#include "OnnxDevice.hpp"
 #include "Logger.hpp"
 #include <onnxruntime_cxx_api.h>
 #include <opencv2/imgproc.hpp>
@@ -87,10 +88,17 @@ public:
             throw std::invalid_argument("cpu_threads must be an integer");
         const int threads = config.value("cpu_threads", cpu_threads_);
         if (threads < 1 || threads > 32) throw std::invalid_argument("cpu_threads must be from 1 to 32");
+        const auto provider = config.value("execution_provider", execution_provider_);
+        if (config.contains("device_id") && !config.at("device_id").is_number_integer())
+            throw std::invalid_argument("device_id must be an integer");
+        const int device = config.value("device_id", device_id_);
+        validate_onnx_device(provider, device);
         const auto model = config.value("model_path", model_path_);
         const bool enabled = config.value("enabled", enabled_);
         const bool show = config.value("show_labels", show_labels_);
-        const bool reload = config.value("reload", false) || threads != cpu_threads_ || !session_ || model != model_path_;
+        const bool reload = config.value("reload", false) || provider != execution_provider_ || device != device_id_ || threads != cpu_threads_ || !session_ || model != model_path_;
+        execution_provider_ = provider;
+        device_id_ = device;
         cpu_threads_ = threads;
         threshold_ = threshold;
         nms_threshold_ = nms;
@@ -106,7 +114,8 @@ public:
         return {{"model_path", model_path_}, {"confidence_threshold", threshold_},
                 {"nms_threshold", nms_threshold_}, {"show_labels", show_labels_},
                 {"enabled", enabled_}, {"ready", session_ != nullptr},
-                {"last_error", error_}, {"provider", "CPU"}, {"cpu_threads", cpu_threads_},
+                {"last_error", error_}, {"provider", session_ ? (execution_provider_ == "cuda" ? "CUDA" : "CPU") : "unavailable"},
+                {"execution_provider", execution_provider_}, {"device_id", device_id_}, {"cpu_threads", cpu_threads_},
                 {"input_width", kInputSize}, {"input_height", kInputSize}};
     }
 
@@ -210,11 +219,7 @@ private:
             if (!std::filesystem::is_regular_file(model_path_))
                 throw std::runtime_error("Model not found: " + model_path_);
             Ort::SessionOptions options;
-            options.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
-            options.SetIntraOpNumThreads(cpu_threads_);
-            options.SetInterOpNumThreads(1);
-            options.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
-            options.AddConfigEntry("session.intra_op.allow_spinning", "0");
+            configure_onnx_device(options, execution_provider_, device_id_, cpu_threads_);
             auto session = std::make_unique<Ort::Session>(env_, model_path_.c_str(), options);
             if (session->GetInputCount() != 1 || session->GetOutputCount() != 3)
                 throw std::runtime_error("Expected one input and loc/conf/landms outputs");
@@ -253,7 +258,7 @@ private:
             conf_index_ = static_cast<std::size_t>(conf);
             session_ = std::move(session);
             if (logger_) logger_->log(LogLevel::INFO, "face_detection",
-                                      "Loaded CPU model: " + model_path_);
+                                      "Loaded " + execution_provider_ + " model (device " + std::to_string(device_id_) + "): " + model_path_);
         } catch (const std::exception& error) { fail(error.what()); }
     }
 
@@ -268,6 +273,8 @@ private:
     std::vector<const char*> output_names_;
     std::vector<float> input_;
     std::size_t loc_index_{0}, conf_index_{1};
+    std::string execution_provider_ = environment("VISION_INFERENCE_DEVICE", "cpu");
+    int device_id_{0};
     int cpu_threads_{2};
     float threshold_{0.5f}, nms_threshold_{0.4f};
     bool enabled_{true}, show_labels_{true};
